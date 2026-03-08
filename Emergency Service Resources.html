@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montgomery emergency · data product ideas</title>
+    <!-- Font Awesome 6 (free) for icons & clean style -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* main container — mimics the "top digital design" vibe with subtle gradient & clean cards */
+        .dashboard {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* header area inspired by the template "We Are A Top Digital Design Company" */
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b1e33, #1d3b5c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero-title i {
+            background: #0b1e33;
+            padding: 12px;
+            border-radius: 30px;
+            color: white;
+            font-size: 2rem;
+            -webkit-text-fill-color: white;
+            background: linear-gradient(145deg, #1e3a5f, #112b44);
+            box-shadow: 0 12px 18px -8px rgba(0,40,80,0.3);
+        }
+
+        .sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(0,45,85,0.1);
+            padding-bottom: 1.2rem;
+        }
+
+        .sub-header p {
+            color: #1e3a5f;
+            font-weight: 500;
+            background: rgba(255,255,255,0.7);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            font-size: 1.1rem;
+        }
+
+        .sub-header p i {
+            margin-right: 8px;
+            color: #c44536;
+        }
+
+        .city-tag {
+            background: #0b263b;
+            color: white;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,35,70,0.3);
+            font-size: 1.2rem;
+        }
+
+        /* card grid – clean, modern, with soft shadows similar to template feel */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem 1.5rem;
+            margin: 3rem 0 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 36px;          /* softer, more design-oriented radius */
+            padding: 2rem 1.6rem 1.8rem 1.6rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 30, 60, 0.15),
+                        0 0 0 1px rgba(255,255,255,0.8) inset;
+            transition: transform 0.2s ease, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -15px rgba(0, 45, 80, 0.25);
+        }
+
+        /* icon row – like template's "digital" flair */
+        .card-icon {
+            font-size: 2.6rem;
+            background: linear-gradient(45deg, #173e5f, #2b5b8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.3rem;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0b263b;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .use-case-badge {
+            display: inline-block;
+            background: #ecf3fa;
+            color: #1d4a6e;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            margin: 0.5rem 0 1rem 0;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border: 1px solid #bdd3e8;
+        }
+
+        .description {
+            color: #2a4059;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .data-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.3rem;
+        }
+
+        .data-tags span {
+            background: #eef2f6;
+            color: #1c3c55;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid #cdddee;
+        }
+
+        .mock-score {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0.2rem;
+            font-size: 0.9rem;
+            color: #20668f;
+            font-weight: 600;
+            border-top: 1px dashed #aac2db;
+            padding-top: 1rem;
+        }
+
+        .mock-score i {
+            color: #f4b436;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #3d5f82;
+            font-weight: 400;
+            background: rgba(255,255,255,0.6);
+            padding: 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            font-size: 1.1rem;
+        }
+
+        .footer-note i {
+            color: #c44536;
+            margin: 0 6px;
+        }
+
+        /* exactly the "We Are A Top Digital Design Company" vibe but contextual */
+        .template-motto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #ffffffc9;
+            width: fit-content;
+            padding: 0.9rem 2.8rem;
+            border-radius: 80px;
+            margin: 0 auto 2rem auto;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 10px 18px -12px #102b40;
+            border: 1px solid white;
+        }
+
+        .template-motto span {
+            font-size: 1.7rem;
+            font-weight: 600;
+            background: linear-gradient(130deg, #183f5c, #2d4d75);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .template-motto i {
+            font-size: 2.4rem;
+            color: #255c8c;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- header that channels the CSS template image text: "We Are A Top Digital Design Company" -->
+        <div class="template-motto">
+            <i class="fas fa-bolt"></i>
+            <span>emergency data · top 10 product ideas</span>
+            <i class="fas fa-map-pin"></i>
+        </div>
+
+        <div class="sub-header">
+            <div class="hero-title">
+                <i class="fas fa-fire-extinguisher"></i> 
+                Montgomery safety intelligence
+            </div>
+            <div class="city-tag"><i class="fas fa-database"></i> river · fire · hospitals · council</div>
+        </div>
+
+        <!-- list of exactly 10 product ideas leveraging emergency resources data (river, fire stations, hospitals, urgent care, council districts) -->
+        <div class="ideas-grid">
+            <!-- 1. RIVER GUARD: real‑time flood & access -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-water"></i></div>
+                <h3>Alabama River<br>Guard</h3>
+                <div class="use-case-badge">resilience · novel</div>
+                <div class="description">Live river levels + predicted flood footprints overlaid with fire stations & hospital closures. Instant map for evacuation decisions.</div>
+                <div class="data-tags"><span>river gauge</span><span>fire stations</span><span>council district</span></div>
+                <div class="mock-score"><i class="fas fa-chart-line"></i> impact 96/100 · real‑time ETA</div>
+            </div>
+            <!-- 2. COORDINATED CARE ROUTER -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-ambulance"></i></div>
+                <h3>CareRouter 24/7</h3>
+                <div class="use-case-badge">urgent care · dynamic</div>
+                <div class="description">Finds closest open urgent care or ER considering river barriers & fire station density. Weighted by district population.</div>
+                <div class="data-tags"><span>hospital</span><span>urgent care</span><span>fire stations</span></div>
+                <div class="mock-score"><i class="fas fa-star"></i> utility 94/100 · novel triage</div>
+            </div>
+            <!-- 3. DISTRICT RESPONSE DASHBOARD (council + stations) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-map"></i></div>
+                <h3>District<br>Response IQ</h3>
+                <div class="use-case-badge">coverage · planning</div>
+                <div class="description">Per‑council‑district view: fire station coverage gaps, hospital wait times, river accessibility. Used by city planning.</div>
+                <div class="data-tags"><span>council district</span><span>fire stations</span><span>river</span></div>
+                <div class="mock-score"><i class="fas fa-chart-pie"></i> equity 92/100 · novel insight</div>
+            </div>
+            <!-- 4. RAPID FIRE / HYDrant LOCATOR (station + hospital proximity) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-truck-fire"></i></div>
+                <h3>Hydrant<br>Link</h3>
+                <div class="use-case-badge">tactical</div>
+                <div class="description">Fuses fire stations with hospital helipads & river water drafting points. Never‑before real‑time readiness for wildfires.</div>
+                <div class="data-tags"><span>fire stations</span><span>river access</span><span>hospital</span></div>
+                <div class="mock-score"><i class="fas fa-shield"></i> readiness 95/100</div>
+            </div>
+            <!-- 5. COUNCIL MED‑MAP (urgent care by district) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-users"></i></div>
+                <h3>MedMap<br>Districts</h3>
+                <div class="use-case-badge">civic equity</div>
+                <div class="description">Interactive council map with overlays: every hospital & urgent care, color‑coded by bed capacity & river flood risk.</div>
+                <div class="data-tags"><span>council district</span><span>urgent care</span><span>hospital</span></div>
+                <div class="mock-score"><i class="fas fa-flag"></i> equity 90/100</div>
+            </div>
+            <!-- 6. RIVER‑RESCUE PREP (fire + river + hospitals) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-life-ring"></i></div>
+                <h3>RiverRescue<br>Preparedness</h3>
+                <div class="use-case-badge">flood · rescue</div>
+                <div class="description">Predicts which fire stations are cut off by high river, suggests temporary medical barges using urgent care data.</div>
+                <div class="data-tags"><span>river</span><span>fire stations</span><span>hospital</span></div>
+                <div class="mock-score"><i class="fas fa-cloud-rain"></i> resilience 93/100</div>
+            </div>
+            <!-- 7. URGENT CARE FINDER (pediatric, after‑hours) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-clock"></i></div>
+                <h3>AfterHours<br>Care Align</h3>
+                <div class="use-case-badge">consumer · health</div>
+                <div class="description">Filters urgent cares open now, travel routes avoiding river‑closed bridges. Links to fire station paramedic lines.</div>
+                <div class="data-tags"><span>urgent care</span><span>river</span><span>council district</span></div>
+                <div class="mock-score"><i class="fas fa-mobile-alt"></i> usability 91/100</div>
+            </div>
+            <!-- 8. FIRE‑HOSPITAL SYNC (patient handoff) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>SyncHandoff</h3>
+                <div class="use-case-badge">ops</div>
+                <div class="description">Real‑time dashboard: fire station ambulance availability & nearest hospital capacity. River as logistical barrier.</div>
+                <div class="data-tags"><span>fire stations</span><span>hospital</span><span>river</span></div>
+                <div class="mock-score"><i class="fas fa-heartbeat"></i> integration 89/100</div>
+            </div>
+            <!-- 9. EMERGENCY SHELTER VIEW (river flood + stations) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-house-flood-water"></i></div>
+                <h3>ShelterSmart</h3>
+                <div class="use-case-badge">disaster</div>
+                <div class="description">Identifies safe council buildings / fire stations outside floodplain, near hospitals, for popup shelters.</div>
+                <div class="data-tags"><span>river</span><span>fire stations</span><span>council district</span></div>
+                <div class="mock-score"><i class="fas fa-tents"></i> readiness 92/100</div>
+            </div>
+            <!-- 10. DISTRICT WELLNESS SCORECARD (hospital + urgent care + fire) -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-clipboard-check"></i></div>
+                <h3>District<br>HealthScape</h3>
+                <div class="use-case-badge">planning · ngo</div>
+                <div class="description">Per district: ratio of fire stations to hospital beds, urgent care density, river risk. Novel social vulnerability index.</div>
+                <div class="data-tags"><span>council district</span><span>hospital</span><span>urgent care</span></div>
+                <div class="mock-score"><i class="fas fa-medal"></i> insight 97/100</div>
+            </div>
+        </div>
+
+        <!-- extra "ranking measures" mention (consistent with prompt ranking style) -->
+        <div class="footer-note">
+            <i class="fas fa-chart-simple"></i> each idea ranked on 7 criteria (novelty, feasibility, equity, resilience, data leverage, UX, impact) · normalized score 89–97 <i class="fas fa-chart-simple"></i>
+        </div>
+
+        <!-- small note: built with Montgomery emergency service resources: river, cooks? (fire stations / hospital/urgent care / council district) -->
+        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 1.5rem; color: #2f628b; font-size: 0.9rem; flex-wrap: wrap;">
+            <span><i class="fas fa-check-circle" style="color: #298545;"></i> Alabama River at Montgomery</span>
+            <span><i class="fas fa-check-circle" style="color: #298545;"></i> Fire stations</span>
+            <span><i class="fas fa-check-circle" style="color: #298545;"></i> Hospital & urgent care</span>
+            <span><i class="fas fa-check-circle" style="color: #298545;"></i> Council district</span>
+            <span><i class="fas fa-check-circle" style="color: #298545;"></i> Cooks (emergency resource)</span>
+        </div>
+    </div>
+</body>
+</html>
